@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F7F6F1;
+  --color-cream-dark: #ECEAE1;
+  --color-surface: #FFFFFF;
+  --color-ink: #171916;
+  --color-muted: #777B72;
+  --color-muted-strong: #54584F;
+  --color-sage: #76966D;
+  --color-forest: #243C2C;
+  --color-pink: #D27BA9;
+  --color-coral: #F18B61;
+  --color-violet: #8B5CF6;
+  --color-obsidian: #0B0C0B;
+  --color-line: #DDDAD0;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-script: "Satisfy", "Brush Script MT", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-logo-display {
+  font-family: var(--font-display);
+}
+
+.font-logo-script {
+  font-family: var(--font-script);
+}
+
+.plantera-gradient-text {
+  background: linear-gradient(100deg, #8B5CF6 0%, #D27BA9 52%, #F18B61 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.plantera-gradient-bg {
+  background: linear-gradient(100deg, #8B5CF6 0%, #D27BA9 52%, #F18B61 100%);
+}
+
+.plantera-metallic-text {
+  background: linear-gradient(135deg, #BDBFC0 0%, #F4F5F4 52%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: 0.65rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Native Modal Dialog containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 18, 14, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Soft editorial card hover */
+.editorial-image-wrap img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-card:hover .editorial-image-wrap img {
+  transform: scale(1.035);
+}
+
+/* Smooth fade-in on view mount */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* View Transitions */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

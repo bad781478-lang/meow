@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="pl-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="52%" stop-color="#D27BA9"/>
+      <stop offset="100%" stop-color="#F18B61"/>
+    </linearGradient>
+    <linearGradient id="pl-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#C9CBC7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0B0C0B"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Barlow Condensed, Impact, Arial Narrow, sans-serif" font-weight="800" font-size="34" letter-spacing="1" fill="url(#pl-metal)">PL</text>
+  <path d="M16 47 C24 41, 38 51, 48 42" fill="none" stroke="url(#pl-grad)" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
