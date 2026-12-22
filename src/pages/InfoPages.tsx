@@ -1,64 +1,8 @@
-import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { PlanteraLogo } from '../components/PlanteraLogo';
 import { useApp } from '../context/AppContext';
 
-export function AboutPage() {
-  return (
-    <div className="page-enter max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 space-y-16">
-      <section className="border-b border-[#DDDAD0] pb-12">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-[#243C2C] font-semibold">About PLANTERA</p>
-        <h1 className="text-5xl sm:text-6xl font-medium leading-[1.06] mt-3 max-w-3xl">
-          Making conscious, plant-based living effortless to navigate.
-        </h1>
-        <p className="mt-6 text-lg text-[#54584F] leading-relaxed max-w-2xl">
-          PLANTERA brings together three experiences people usually piece together across separate
-          apps: discovering trustworthy places to eat, shopping thoughtful vegan essentials, and
-          understanding nutrition through calm, evidence-based education.
-        </p>
-      </section>
-
-      <div className="aspect-[16/8] overflow-hidden bg-[#ECEAE1] border border-[#DDDAD0]">
-        <img
-          src="/images/discover-delhi.jpg"
-          alt="Minimalist plant-based dining interior"
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {[
-          { num: '01', title: 'Discover', body: 'Sample dining discovery across five Indian cities designed around clear vegan, vegetarian, and vegan-option labeling.' },
-          { num: '02', title: 'Shop', body: 'A curated marketplace concept priced in INR spanning pantry staples, proteins, personal care, home care, and slow apparel.' },
-          { num: '03', title: 'Learn', body: 'Plain-language nutrition guides pointing directly to public health institutions—free from miracle claims or fabricated studies.' },
-        ].map((item) => (
-          <div key={item.num} className="bg-[#FFFFFF] border border-[#DDDAD0] p-7 space-y-3">
-            <span className="font-serif text-3xl italic text-[#76966D]">{item.num}</span>
-            <h2 className="text-3xl font-medium">{item.title}</h2>
-            <p className="text-sm text-[#54584F] leading-relaxed">{item.body}</p>
-          </div>
-        ))}
-      </section>
-
-      <section className="bg-[#0B0C0B] text-[#F7F6F1] p-10 sm:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <div className="space-y-3">
-          <PlanteraLogo variant="dark-bg" size="sm" />
-          <p className="text-sm text-[#B7BAB2] max-w-md">
-            Interested in the typography, color palette, and identity system behind this concept?
-          </p>
-        </div>
-        <Link
-          to="/brand"
-          className="inline-flex items-center gap-2 bg-[#F7F6F1] text-[#171916] hover:bg-[#F18B61] transition-colors px-6 py-3.5 text-xs uppercase tracking-[0.14em] font-semibold shrink-0"
-        >
-          View Brand Case Study
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
-      </section>
-    </div>
-  );
-}
+export { AboutPage } from './AboutPage';
 
 export function ContactPage() {
   const { notify } = useApp();

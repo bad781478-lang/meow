@@ -23,7 +23,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/nutrition': 'Evidence-Based Vegan Nutrition | PLANTERA',
   '/community': 'Community | PLANTERA',
   '/brand': 'Brand Identity Case Study | PLANTERA',
-  '/about': 'About | PLANTERA',
+  '/about': 'About ARSK Essentials | All Rights for Sentient Kin',
   '/contact': 'Contact | PLANTERA',
   '/login': 'Sign In | PLANTERA',
   '/signup': 'Create Account | PLANTERA',
@@ -33,12 +33,21 @@ const ROUTE_TITLES: Record<string, string> = {
   '/terms': 'Terms & Conditions | PLANTERA',
 };
 
+const ROUTE_DESCRIPTIONS: Record<string, string> = {
+  '/about':
+    'Meet ARSK Essentials, a vegan and sustainable platform built on transparency, evidence and compassion for people, animals and the planet.',
+};
+
 function RouteEffects() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = ROUTE_TITLES[pathname] ?? 'PLANTERA — Live better. Choose kinder.';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && ROUTE_DESCRIPTIONS[pathname]) {
+      metaDesc.setAttribute('content', ROUTE_DESCRIPTIONS[pathname]);
+    }
   }, [pathname]);
 
   return null;
